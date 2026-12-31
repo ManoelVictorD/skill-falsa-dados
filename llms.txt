@@ -1,0 +1,5 @@
+# Skill Falsa em Dados
+
+Dashboard completo e análise reproduzível da campanha de skills falsas: origem, hospedagem, repositórios, ranking inflado, qualidade e fontes.
+
+Fonte do caso: JFrog via InfraFort e Dinero, 21 e 22/12/2026; análise de mercado de 22/12/2026. Demonstração: https://manoelvictord.github.io/skill-falsa-dados/ Código: https://github.com/ManoelVictorD/skill-falsa-dados

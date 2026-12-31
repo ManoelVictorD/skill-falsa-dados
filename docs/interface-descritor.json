@@ -1,0 +1,32 @@
+{
+  "nome": "skill-falsa-dados",
+  "tipo_interface": "Análise de Dados",
+  "secoes": [
+    "topo-escuro",
+    "formulario",
+    "abas-bi",
+    "kpis",
+    "graficos",
+    "tabela",
+    "metodologia",
+    "veredito"
+  ],
+  "header_nav": "abas-dashboard",
+  "cards": {
+    "geometria": "grade-kpi-4",
+    "raio": "14px",
+    "sombra": "profunda",
+    "colunas": 4
+  },
+  "tipografia": {
+    "display": "Trebuchet",
+    "corpo": "Verdana",
+    "escala": "1.3"
+  },
+  "espacamento": {
+    "ritmo": "20px",
+    "container": "1400px"
+  },
+  "grafico": "barras-ranking-serie",
+  "rolagem": "dashboard-abas"
+}
