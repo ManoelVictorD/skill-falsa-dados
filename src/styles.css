@@ -63,3 +63,26 @@ a{color:var(--primary)}
 .layout-estrada .topo{border-bottom:14px dashed var(--accent)}
 @media (max-width:640px){.bloco{padding:var(--s2)}.barra-linha{grid-template-columns:1fr}.nota{font-size:2.4rem}table{font-size:0.82rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* Cores forcadas: severidade do achado nao pode morar so no vermelho
+   e no verde do painel. Alta ganha borda dupla, media tracejado,
+   baixa linha simples, e aba ativa ganha contorno Highlight. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  .bloco, .caso, .kpi, .detalhe, .manifesto li, .achados li { background: Canvas; color: CanvasText; border-color: CanvasText; box-shadow: none; }
+  .selo, .ajuda, .estado, .progresso, .nota { color: CanvasText; }
+  button, summary { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
+  .primario { border: 3px solid Highlight; }
+  [data-aba][aria-selected="true"], .mapa-grade button[aria-pressed="true"] { outline: 3px solid Highlight; background: ButtonFace; color: ButtonText; }
+  .achados .alta { border-left: var(--s1) double CanvasText; }
+  .achados .media { border-left: var(--s1) dashed CanvasText; }
+  .achados .baixa { border-left: var(--s1) solid CanvasText; }
+  .barra { border: 1px solid CanvasText; background: Canvas; }
+  .barra span { background: Highlight; }
+  .trilho { border: 1px solid CanvasText; background: Canvas; }
+  .trilho span { background: Highlight; }
+  input, select, textarea { background: Field; color: FieldText; border-color: CanvasText; }
+  th, td { border-color: CanvasText; }
+  a { color: LinkText; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+}

@@ -17,7 +17,14 @@ function mostrar(r){ultimo=r;$("vazio").hidden=true;$("painel").hidden=false;$("
  progresso();$("estado").textContent="Estado: análise concluída localmente. "+r.resumo;}
 function progresso(){const caixas=[...document.querySelectorAll("#roteiro input")];const feitos=caixas.filter((c)=>c.checked).length;
  $("progresso").textContent=caixas.length?"Progresso do roteiro: "+feitos+" de "+caixas.length+" passos.":"";}
-function analisarAgora(){try{mostrar(nucleo.analisar(lerFormulario()));}catch(erro){$("estado").textContent="Estado: erro ao analisar. "+String(erro.message||erro);}}
+function mostrarCarregando(){$("estado").dataset.estado="carregando";$("estado").setAttribute("aria-busy","true");
+ $("estado").textContent="Estado: carregando a análise local dos números da campanha...";}
+function mostrarErro(erro){$("estado").dataset.estado="erro";$("estado").removeAttribute("aria-busy");
+ $("estado").textContent="Estado: erro ao analisar. "+String(erro.message||erro)+" Confira os campos e tente de novo; nenhum dado saiu desta página.";}
+function analisarAgora(){mostrarCarregando();
+ try{mostrar(nucleo.analisar(lerFormulario()));$("estado").dataset.estado="pronto";}
+ catch(erro){mostrarErro(erro);}
+ finally{$("estado").removeAttribute("aria-busy");}}
 document.querySelectorAll("[data-exemplo]").forEach((b)=>b.addEventListener("click",()=>{preencher(EXEMPLOS[b.dataset.exemplo]);analisarAgora();}));
 $("formulario").addEventListener("submit",(e)=>{e.preventDefault();analisarAgora();});
 $("limpar").addEventListener("click",()=>{$("painel").hidden=true;$("vazio").hidden=false;ultimo=null;$("estado").textContent="Estado: resultado limpo. Nenhum dado foi enviado a lugar algum.";});

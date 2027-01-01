@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   mutacao:
-    name: Mutacao (dirigida, break 100)
+    name: Mutacao (dirigida, break 70)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

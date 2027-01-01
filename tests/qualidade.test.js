@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 function listar(dir){return readdirSync(dir,{withFileTypes:true}).flatMap((e)=>e.isDirectory()?((["node_modules",".git","tools-visual"].includes(e.name))?[]:listar(join(dir,e.name))):[join(dir,e.name)]);}
 test("sem travessao e sem residuo de modelo nos textos", () => {
@@ -25,4 +26,16 @@ test("baselines visuais e matriz versionadas", () => {
 test("canario presente em README e THREAT-MODEL sem acessar", () => {
   assert.match(readFileSync("README.md","utf8"),/canarytokens\./);
   assert.match(readFileSync("THREAT-MODEL.md","utf8"),/canarytokens\./);
+});
+
+test("contrato de dados e falha de rede executaveis (A132)", () => {
+  const contrato = execFileSync("python3", ["scripts/contrato-dados.py"], { encoding: "utf8" });
+  assert.match(contrato, /contrato de dado da campanha integro/);
+  const falha = execFileSync("python3", ["scripts/falha-rede-check.py"], { encoding: "utf8" });
+  assert.match(falha, /simula latencia, corte e timeout/);
+});
+test("mutacao com break que reprova abaixo do piso", () => {
+  const mut = readFileSync("scripts/mutation.mjs", "utf8");
+  assert.match(mut, /break: 70/);
+  assert.match(mut, /score < thresholds\.break/);
 });

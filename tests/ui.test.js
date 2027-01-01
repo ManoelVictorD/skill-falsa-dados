@@ -19,3 +19,17 @@ test("identidade propria e alvos de toque", () => {
   assert.match(css, /--alvo:44px/);
   assert.ok(!css.includes("#0A1628") && !css.includes("#00D4B8"));
 });
+
+test("estados carregando, vazio e erro reais na UI", () => {
+  // carregando: aria-busy ligado antes da analise, sem layout shift
+  assert.match(main, /mostrarCarregando/);
+  assert.match(main, /dataset\.estado="carregando"/);
+  assert.match(main, /aria-busy/);
+  // vazio: convite com proxima acao antes da primeira analise
+  assert.match(html, /id="vazio"/);
+  assert.match(html, /Nenhuma análise ainda/);
+  // erro: mensagem com recuperacao, nunca tela quebrada
+  assert.match(main, /mostrarErro/);
+  assert.match(main, /dataset\.estado="erro"/);
+  assert.match(main, /tente de novo/);
+});

@@ -25,6 +25,10 @@ jobs:
         run: npm test
       - name: Gate estatico e frescor
         run: npm run check
+      - name: Contrato de dados da campanha (A132)
+        run: npm run contrato-dados
+      - name: Injecao de falha de rede na fonte (A132)
+        run: npm run falha-rede
       - name: Cobertura com threshold
         run: npm run coverage
       - name: Orcamento de performance

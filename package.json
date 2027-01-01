@@ -20,7 +20,9 @@
     "typecheck": "node scripts/typecheck.mjs",
     "perf-budget": "node scripts/perf-budget.mjs",
     "console-check": "node scripts/console-check.mjs",
-    "analise": "python3 analise/reproduzir.py"
+    "analise": "python3 analise/reproduzir.py",
+    "contrato-dados": "python3 scripts/contrato-dados.py",
+    "falha-rede": "python3 scripts/falha-rede-check.py"
   },
   "engines": {
     "node": ">=20"
